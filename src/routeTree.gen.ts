@@ -10,33 +10,92 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as DermavisionRouteImport } from './routes/dermavision'
+import { Route as DoctorsRouteImport } from './routes/doctors'
+import { Route as MediscanRouteImport } from './routes/mediscan'
+import { Route as ReportsRouteImport } from './routes/reports'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DermavisionRoute = DermavisionRouteImport.update({
+  id: '/dermavision',
+  path: '/dermavision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorsRoute = DoctorsRouteImport.update({
+  id: '/doctors',
+  path: '/doctors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediscanRoute = MediscanRouteImport.update({
+  id: '/mediscan',
+  path: '/mediscan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/dermavision': typeof DermavisionRoute
+  '/doctors': typeof DoctorsRoute
+  '/mediscan': typeof MediscanRoute
+  '/reports': typeof ReportsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/dermavision': typeof DermavisionRoute
+  '/doctors': typeof DoctorsRoute
+  '/mediscan': typeof MediscanRoute
+  '/reports': typeof ReportsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/dermavision': typeof DermavisionRoute
+  '/doctors': typeof DoctorsRoute
+  '/mediscan': typeof MediscanRoute
+  '/reports': typeof ReportsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/assistant' | '/dermavision' | '/doctors' | '/mediscan' | '/reports'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/assistant' | '/dermavision' | '/doctors' | '/mediscan' | '/reports'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/dermavision'
+    | '/doctors'
+    | '/mediscan'
+    | '/reports'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssistantRoute: typeof AssistantRoute
+  DermavisionRoute: typeof DermavisionRoute
+  DoctorsRoute: typeof DoctorsRoute
+  MediscanRoute: typeof MediscanRoute
+  ReportsRoute: typeof ReportsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +107,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dermavision': {
+      id: '/dermavision'
+      path: '/dermavision'
+      fullPath: '/dermavision'
+      preLoaderRoute: typeof DermavisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctors': {
+      id: '/doctors'
+      path: '/doctors'
+      fullPath: '/doctors'
+      preLoaderRoute: typeof DoctorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mediscan': {
+      id: '/mediscan'
+      path: '/mediscan'
+      fullPath: '/mediscan'
+      preLoaderRoute: typeof MediscanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssistantRoute: AssistantRoute,
+  DermavisionRoute: DermavisionRoute,
+  DoctorsRoute: DoctorsRoute,
+  MediscanRoute: MediscanRoute,
+  ReportsRoute: ReportsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
